@@ -61,6 +61,7 @@ void setup()
   camera_init();
 
   wm.setConfigPortalTimeout(120);
+  wm.setHostname("VIM_ESP32");
   while (!wm.autoConnect("VIM", "password"))
   {
   }

@@ -24,7 +24,7 @@ void serial_cmd(void)
   reset_wifi - reset wifi settings\n\
   name [name] - set name device. For example - name qwerty\n\
   b[num] - set brightness 0-255. For example b100\n\
-  h[num] - set hue 0-255. For example b100\n\
+  h[num] - set hue 0-255. For example h100\n\
   s[num] - set saturation 0-255. For example s100\n\
   ";
 
