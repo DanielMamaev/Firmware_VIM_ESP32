@@ -1,13 +1,4 @@
 async function resetWiFi() {
-    const name = document.getElementById('name').value;
-
-    const ssid = document.getElementById('ssid').value;
-    const password = document.getElementById('password').value;
-    
-    const hue = document.getElementById('hue').value;
-    const saturation = document.getElementById('saturation').value;
-    const brightness = document.getElementById('brightness').value;
-
     const response = await fetch("/reset_wifi");
     if (response.ok) {
         alert('WiFi has been reset!');
