@@ -21,7 +21,8 @@ async function getName() {
     const response = await fetch('/get_name');
     if (response.ok) {
         const data = await response.json();
-        document.getElementById('nameResult').innerText = `Name: ${data.name}`;
+        const jsonString = JSON.stringify(data, null, 2);
+        document.getElementById('nameResult').innerText = jsonString;
     } else {
         alert('Failed to get name');
     }

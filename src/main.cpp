@@ -1,5 +1,6 @@
 #include "Arduino.h"
 #include <SPIFFS.h>
+#include <esp_system.h>
 
 #include "esp_camera.h"
 #include <WiFi.h>
@@ -22,6 +23,7 @@ byte saturation = 0;
 byte brightness = 100;
 
 String deviceName;
+char chipid[13];
 
 #define CAMERA_MODEL_AI_THINKER // Has PSRAM
 #include "camera_pins.h"
@@ -40,6 +42,10 @@ void leds_init(void);
 
 void setup()
 {
+  uint64_t chip = ESP.getEfuseMac();
+  snprintf(chipid, 13, "%04X%08X", (uint16_t)(chip >> 32), (uint32_t)chip);
+  Serial.println(chipid);
+
   Serial.begin(115200);
   Serial.setDebugOutput(true);
   Serial.println("HELLO!");
@@ -60,9 +66,11 @@ void setup()
 
   camera_init();
 
+  String name_ssid = "VIM_" + String(chipid);
   wm.setConfigPortalTimeout(120);
-  wm.setHostname("VIM_ESP32");
-  while (!wm.autoConnect("VIM", "password"))
+  wm.setConnectTimeout(20);
+  wm.setHostname(name_ssid);
+  while (!wm.autoConnect(name_ssid.c_str(), "password"))
   {
   }
 

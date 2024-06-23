@@ -15,6 +15,8 @@ extern String deviceName;
 
 extern WiFiManager wm;
 
+extern char chipid[13];
+
 
 void serial_cmd(void)
 {
@@ -86,6 +88,7 @@ void show_all_settings(void){
   Serial.print("IP - ");
   Serial.println(WiFi.localIP());
   Serial.println("Name - " + deviceName);
+  Serial.println("ChipId - " + String(chipid));
   Serial.printf("Color: Hue - %d, Saturation - %d, Brightness - %d\n", hue, saturation, brightness);
   Serial.println("Temperature - " + String(get_temperature()));
 }

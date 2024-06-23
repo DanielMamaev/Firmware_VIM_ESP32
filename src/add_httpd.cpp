@@ -8,12 +8,15 @@
 #include "sensors.hpp"
 
 #include "FastLED.h"
+#include <ArduinoJson.h>
 
 extern byte hue;
 extern byte saturation;
 extern byte brightness;
 
 extern String deviceName;
+
+extern char chipid[13];
 
 extern WiFiManager wm;
 
@@ -65,9 +68,15 @@ static esp_err_t get_sensors_handler(httpd_req_t *req)
 }
 
 static esp_err_t get_name_handler(httpd_req_t *req)
-{
-    String response = "{\"name\": \"" + String(deviceName) + "\"}";
-    return httpd_resp_send(req, response.c_str(), response.length());
+{   
+    StaticJsonDocument<200> doc;
+    doc["name"] = deviceName;
+    doc["type"] = "VIM";
+    doc["chip_id"] = String(chipid);
+    String output;
+    serializeJson(doc, output);
+    
+    return httpd_resp_send(req, output.c_str(), output.length());
 }
 
 static esp_err_t reset_wifi_handler(httpd_req_t *req)
