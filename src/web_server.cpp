@@ -105,7 +105,7 @@ void set_name_handler(void)
 void get_led_params_handler(void)
 {
     StaticJsonDocument<200> doc;
-    doc["temp"] = brightness;
+    doc["brightness"] = brightness;
     doc["hue"] = hue;
     doc["saturation"] = saturation;
     String output;
