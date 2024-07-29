@@ -61,3 +61,14 @@ async function setLEDParams() {
         alert('Failed to set LED parameters');
     }
 }
+
+
+function getImage() {
+      fetch('/get_image')
+        .then(response => response.blob())
+        .then(blob => {
+          const img = document.getElementById('capturedImage');
+          img.src = URL.createObjectURL(blob);
+        })
+        .catch(error => console.error('Error:', error));
+    }

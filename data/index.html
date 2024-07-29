@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <div class="container">
         <h2>Set name of device</h2>
@@ -14,11 +16,11 @@
             <button onclick="setName()">Set Name</button>
             <button onclick="getName()">Get Name</button>
             <div id="nameResult" class="result"></div>
-            
+
         </div>
 
         <hr>
-        
+
         <h2>Set LED</h2>
         <div class="input-group">
             <label for="hue">Enter Hue (0-255):</label>
@@ -41,10 +43,14 @@
             <button onclick="getTemperature()">Get Temperature</button>
             <div id="temperature" class="result"></div>
 
+            <button onclick="getImage()">Get Image</button>
+            <img id="capturedImage" src="">
+
             <button onclick="resetWiFi()">Reset WiFi</button>
         </div>
-        
+
     </div>
     <script src="script.js"></script>
 </body>
+
 </html>
