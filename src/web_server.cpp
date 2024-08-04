@@ -9,7 +9,7 @@
 #include "serial.hpp"
 #include "sensors.hpp"
 
-#include "FastLED.h"
+#include "leds.hpp"
 
 WebServer web_server(80);
 extern WiFiManager wm;
@@ -74,6 +74,7 @@ void led_handler(void)
     FastLED.setBrightness(brightness);
     hue = web_server.arg("h").toInt();
     saturation = web_server.arg("s").toInt();
+    show_color(hue, saturation);
     show_all_settings();
 
     save_settings_eeprom();

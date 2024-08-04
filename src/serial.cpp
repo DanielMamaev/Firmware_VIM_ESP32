@@ -6,6 +6,7 @@
 #include "serial.hpp"
 #include "eeprom_func.hpp"
 #include "sensors.hpp"
+#include "leds.hpp"
 
 extern byte hue;
 extern byte saturation;
@@ -63,18 +64,21 @@ void serial_cmd(void)
       data.replace("b", "");
       brightness = data.toInt();
       FastLED.setBrightness(brightness);
+      FastLED.show();
     }
     else if (data.startsWith("h"))
     {
       data.replace("h", "");
       hue = data.toInt();
       FastLED.clear();
+      show_color(hue, saturation);
     }
     else if (data.startsWith("s"))
     {
       data.replace("s", "");
       saturation = data.toInt();
       FastLED.clear();
+      show_color(hue, saturation);
     }
     else {
       Serial.println("Invalid command");

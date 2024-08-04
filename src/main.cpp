@@ -5,34 +5,18 @@
 #include "esp_camera.h"
 #include <WiFi.h>
 
+#include "leds.hpp"
 #include "eeprom_func.hpp"
 #include "serial.hpp"
 #include "sensors.hpp"
 #include "web_server.hpp"
 #include "camera.hpp"
 
-#include "FastLED.h"
-#define LED_PIN 14
-#define NUM_LEDS 16
-#define CURRENT_LIMIT 500
-CRGB leds[NUM_LEDS];
-
 #include "WiFiManager.h"
 WiFiManager wm;
 
-byte hue = 0;
-byte saturation = 0;
-byte brightness = 100;
-
 String deviceName;
 char chipid[13];
-
-
-// -------------- init functions
-void show_color(void);
-
-void leds_init(void);
-// --------------
 
 void setup()
 {
@@ -80,28 +64,8 @@ void setup()
 void loop()
 {
   web_server_loop();
-  show_color();
   serial_cmd();
 }
 
-void show_color()
-{
-  for (int i = 0; i < NUM_LEDS; i++)
-  {
-    leds[i] = CHSV(hue, saturation, 255);
-  }
-  FastLED.show();
-}
 
-void leds_init(void)
-{
-  FastLED.addLeds<WS2812, LED_PIN, GRB>(leds, NUM_LEDS);
-  FastLED.setCorrection(TypicalLEDStrip);
-  if (CURRENT_LIMIT > 0)
-    FastLED.setMaxPowerInVoltsAndMilliamps(5, CURRENT_LIMIT);
-  FastLED.setBrightness(brightness);
-  FastLED.clear();
-  show_color();
-  FastLED.show();
-}
 
