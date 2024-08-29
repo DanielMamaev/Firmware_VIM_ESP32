@@ -49,6 +49,17 @@ async function setName() {
     }
 }
 
+async function setResolution() {
+    const id = document.getElementById('resolution').value;
+
+    const response = await fetch(`/set_resolution?id=${id}`);
+    if (response.ok) {
+        alert('Name has been set!');
+    } else {
+        alert('Failed to set name');
+    }
+}
+
 async function setLEDParams() {
     const brightness = document.getElementById('brightness').value;
     const hue = document.getElementById('hue').value;

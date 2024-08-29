@@ -103,6 +103,16 @@ void set_name_handler(void)
     web_server.send(200, "text/text", "OK");
 }
 
+void set_resolution_handler(void)
+{
+    int id_resolution = web_server.arg("id").toInt();
+    sensor_t *s = esp_camera_sensor_get();
+    s->set_framesize(s, (framesize_t)id_resolution);
+    
+    show_all_settings();
+    web_server.send(200, "text/text", "OK");
+}
+
 void get_led_params_handler(void)
 {
     StaticJsonDocument<200> doc;

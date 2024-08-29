@@ -40,11 +40,35 @@
         <hr>
         <h2>Other functions</h2>
         <div class="input-group">
-            <button onclick="getTemperature()">Get Temperature</button>
-            <div id="temperature" class="result"></div>
+            <div>
+                <label for="resolution">Выберите разрешение:</label>
+                <select id="resolution" name="resolution">
+                    <option value="0">96x96</option>
+                    <option value="1">160x120</option>
+                    <option value="2">176x144</option>
+                    <option value="3">240x176</option>
+                    <option value="4">240x240</option>
+                    <option value="5">320x240</option>
+                    <option value="6">400x296</option>
+                    <option value="7">480x320</option>
+                    <option value="8">640x480</option>
+                    <option value="9">800x600</option>
+                    <option value="10">1024x768</option>
+                    <option value="11">1280x720</option>
+                    <option value="12">1280x1024</option>
+                    <option value="13">1600x1200</option>
+                </select>
+                <button onclick="setResolution()">Установить</button>
+            </div>
+
 
             <button onclick="getImage()">Get Image</button>
             <img id="capturedImage" src="">
+
+            <button onclick="getTemperature()">Get Temperature</button>
+            <div id="temperature" class="result"></div>
+
+
 
             <button onclick="resetWiFi()">Reset WiFi</button>
         </div>

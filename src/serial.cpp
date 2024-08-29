@@ -2,6 +2,7 @@
 #include "FastLED.h"
 #include <WiFi.h>
 #include "WiFiManager.h"
+#include "esp_camera.h"
 
 #include "serial.hpp"
 #include "eeprom_func.hpp"
@@ -95,4 +96,6 @@ void show_all_settings(void){
   Serial.println("ChipId - " + String(chipid));
   Serial.printf("Color: Hue - %d, Saturation - %d, Brightness - %d\n", hue, saturation, brightness);
   Serial.println("Temperature - " + String(get_temperature()));
+  sensor_t *s = esp_camera_sensor_get();
+  Serial.printf("Resolution - %d", s->status.framesize);
 }
