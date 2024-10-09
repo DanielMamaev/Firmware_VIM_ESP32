@@ -26,6 +26,7 @@ void serial_cmd(void)
   ip - show ip address\n\
   show_all - show all settings\n\
   reset_wifi - reset wifi settings\n\
+  restart - restart\n\
   name [name] - set name device. For example - name qwerty\n\
   b[num] - set brightness 0-255. For example b100\n\
   h[num] - set hue 0-255. For example h100\n\
@@ -54,6 +55,10 @@ void serial_cmd(void)
     else if (data.equals("ip"))
     {
       Serial.println(WiFi.localIP());
+    }
+    else if (data.equals("restart"))
+    {
+      ESP.restart();
     }
     else if (data.equals("reset_wifi"))
     {
@@ -97,5 +102,5 @@ void show_all_settings(void){
   Serial.printf("Color: Hue - %d, Saturation - %d, Brightness - %d\n", hue, saturation, brightness);
   Serial.println("Temperature - " + String(get_temperature()));
   sensor_t *s = esp_camera_sensor_get();
-  Serial.printf("Resolution - %d", s->status.framesize);
+  Serial.printf("Resolution - %d\n", s->status.framesize);
 }

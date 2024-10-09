@@ -8,5 +8,6 @@
 void setupLedFlash(int pin);
 
 void camera_init(void);
+void camera_reinit(void);
 
 #endif //CAMERA_HPP

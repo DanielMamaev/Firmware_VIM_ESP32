@@ -8,6 +8,7 @@
 #include "eeprom_func.hpp"
 #include "serial.hpp"
 #include "sensors.hpp"
+#include "camera.hpp"
 
 #include "leds.hpp"
 
@@ -108,7 +109,7 @@ void set_resolution_handler(void)
     int id_resolution = web_server.arg("id").toInt();
     sensor_t *s = esp_camera_sensor_get();
     s->set_framesize(s, (framesize_t)id_resolution);
-    
+
     show_all_settings();
     web_server.send(200, "text/text", "OK");
 }
@@ -135,17 +136,27 @@ void get_sensors_handler(void)
     web_server.send(200, "text/json", output);
 }
 
-
-void get_image_handler(void){
+void get_image_handler(void)
+{
     camera_fb_t *fb = esp_camera_fb_get();
     if (!fb)
     {
         Serial.println("Camera capture failed");
-        web_server.send(500, "text/plain", "Camera capture failed");
-        return;
+
+        esp_camera_fb_return(fb);
+
+        camera_reinit();
+
+        fb = esp_camera_fb_get();
+        if (!fb)
+        {
+            Serial.println("Camera capture failed x2");
+            web_server.send(500, "text/plain", "Camera capture failed");
+            return;
+        }
     }
 
-    web_server.send_P(200, "image/jpeg", (const char*)fb->buf, fb->len);
+    web_server.send_P(200, "image/jpeg", (const char *)fb->buf, fb->len);
     esp_camera_fb_return(fb);
 }
 
