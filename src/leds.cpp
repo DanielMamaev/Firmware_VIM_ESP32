@@ -41,33 +41,33 @@ void blink_but_led_delay(int d, byte count)
 {
   for (byte i = 0; i < count; i++)
   {
-    analogWrite(BUT_LED_PIN, 0);
+    digitalWrite(BUT_LED_PIN, HIGH);
     delay(d);
-    analogWrite(BUT_LED_PIN, 255);
+    digitalWrite(BUT_LED_PIN, LOW);
     delay(d);
   }
 }
 
 void blink_but_led_async(int time){
-  // if (millis() - blink_timer > time){
-  //    flag_blink = !flag_blink;
-  //    digitalWrite(BUT_LED_PIN, flag_blink);
-  //    blink_timer = millis();
-  // }
-
-  if (millis() - blink_timer >= 30) {
-    blink_timer = millis();
-
-    btn_led_brightness += step_brightness;
-
-    if (btn_led_brightness <= 0 || btn_led_brightness >= 230) {
-      step_brightness = -step_brightness;
-    }
-    analogWrite(BUT_LED_PIN, btn_led_brightness);
+  if (millis() - blink_timer > time){
+     flag_blink = !flag_blink;
+     digitalWrite(BUT_LED_PIN, flag_blink);
+     blink_timer = millis();
   }
+
+  // if (millis() - blink_timer >= 30) {
+  //   blink_timer = millis();
+
+  //   btn_led_brightness += step_brightness;
+
+  //   if (btn_led_brightness <= 0 || btn_led_brightness >= 230) {
+  //     step_brightness = -step_brightness;
+  //   }
+  //   digitalWrite(BUT_LED_PIN, btn_led_brightness);
+  // }
 }
 
 void but_led_control(byte mode)
 {
-  analogWrite(BUT_LED_PIN, mode);
+  digitalWrite(BUT_LED_PIN, mode);
 }

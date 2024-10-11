@@ -11,16 +11,13 @@
 #include "sensors.hpp"
 #include "web_server.hpp"
 #include "camera.hpp"
+#include "button.hpp"
 
 #include "WiFiManager.h"
 WiFiManager wm;
 
 String deviceName;
 char chipid[13];
-
-#define BTN_PIN 13
-#include "EncButton.h"
-Button btn(BTN_PIN);
 
 void setup()
 {
@@ -81,33 +78,12 @@ void setup()
     Serial.println("WiFi is not started by esp_wifi_start");
   }
   but_led_control(0);
-  btn.setHoldTimeout(3000);
+
+  buttton_init();
   
 }
 
-void buttton()
-{
-  btn.tick();
-  if (btn.read() == 0)
-    blink_but_led_async(1500);
-  else
-    but_led_control(0);
-  btn.getClicks();
-  // один клик + удержание
-  if (btn.step(1))
-  {
-    blink_but_led_delay(200, 5);
-    ESP.restart();
-  }
 
-  // два клика + удержание
-  if (btn.step(2))
-  {
-    blink_but_led_delay(400, 7);
-    wm.resetSettings();
-    ESP.restart();
-  }
-}
 
 void loop()
 {
