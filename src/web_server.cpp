@@ -173,6 +173,7 @@ void registers(void)
     web_server.on("/get_led_params", get_led_params_handler);
     web_server.on("/get_sensors", get_sensors_handler);
     web_server.on("/get_image", get_image_handler);
+    web_server.on("/set_resolution", set_resolution_handler);
 }
 
 void web_server_init(void)
