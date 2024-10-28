@@ -4,6 +4,7 @@
 #include <ArduinoJson.h>
 #include "WiFiManager.h"
 #include "esp_camera.h"
+#include "MyHTTPUpdateServer.h"
 
 #include "eeprom_func.hpp"
 #include "serial.hpp"
@@ -14,6 +15,8 @@
 
 WebServer web_server(80);
 extern WiFiManager wm;
+
+HTTPUpdateServer httpUpdater;
 
 extern byte hue;
 extern byte saturation;
@@ -184,6 +187,9 @@ void web_server_init(void)
         return;
     }
     registers();
+
+    httpUpdater.setup(&web_server);
+    
     web_server.begin();
 }
 

@@ -26,25 +26,17 @@ void setup()
   Serial.println(chipid);
 
   Serial.begin(115200);
-  Serial.setDebugOutput(true);
+  // Serial.setDebugOutput(true);
   Serial.println("HELLO!");
 
   eeprom_init();
   read_settings_eeprom();
   deviceName = readDeviceNameFromEEPROM();
 
-  if (!SPIFFS.begin(true))
-  {
-    Serial.println("An error has occurred while mounting SPIFFS");
-    return;
-  }
-
   leds_init();
   but_led_control(255);
 
   sensors_init();
-
-  camera_init();
 
   String name_ssid = "VIM_" + String(chipid);
   wm.setConfigPortalTimeout(120);
@@ -53,7 +45,7 @@ void setup()
   while (!wm.autoConnect(name_ssid.c_str(), "password"))
   {
   }
-
+  
   web_server_init();
 
   Serial.print("Camera Ready! Use 'http://");
@@ -63,27 +55,14 @@ void setup()
   show_all_settings();
 
   byte wifi_power = 84;
-  esp_err_t result = esp_wifi_set_max_tx_power(wifi_power);
+  esp_wifi_set_max_tx_power(wifi_power);
 
-  if (result == ESP_OK)
-  {
-    Serial.println("Wi-Fi powes succeed");
-  }
-  else if (result == ESP_ERR_WIFI_NOT_INIT)
-  {
-    Serial.println("WiFi is not initialized by esp_wifi_init");
-  }
-  else if (result == ESP_ERR_WIFI_NOT_STARTED)
-  {
-    Serial.println("WiFi is not started by esp_wifi_start");
-  }
   but_led_control(0);
 
   buttton_init();
-  
+
+  camera_init();
 }
-
-
 
 void loop()
 {

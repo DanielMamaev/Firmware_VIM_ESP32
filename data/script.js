@@ -74,7 +74,7 @@ async function setLEDParams() {
 }
 
 
-function getImage() {
+async function getImage() {
       fetch('/get_image')
         .then(response => response.blob())
         .then(blob => {
@@ -83,3 +83,7 @@ function getImage() {
         })
         .catch(error => console.error('Error:', error));
     }
+
+async function updateFirmware(){
+    window.location.href = '/update';
+}
