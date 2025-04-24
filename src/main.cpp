@@ -19,6 +19,9 @@ WiFiManager wm;
 String deviceName;
 char chipid[13];
 
+extern byte hue;
+extern byte saturation;
+
 void setup()
 {
   uint64_t chip = ESP.getEfuseMac();
@@ -52,16 +55,17 @@ void setup()
   Serial.print(WiFi.localIP());
   Serial.println("' to connect");
 
-  show_all_settings();
-
-  byte wifi_power = 84;
-  esp_wifi_set_max_tx_power(wifi_power);
+  // byte wifi_power = 84;
+  // esp_wifi_set_max_tx_power(wifi_power);
 
   but_led_control(0);
 
   buttton_init();
 
   camera_init();
+
+  show_all_settings();
+  show_color(hue, saturation);
 }
 
 void loop()

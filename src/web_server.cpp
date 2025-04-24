@@ -159,7 +159,10 @@ void get_image_handler(void)
         }
     }
 
-    web_server.send_P(200, "image/jpeg", (const char *)fb->buf, fb->len);
+    web_server.setContentLength(fb->len);
+    web_server.send(200, "image/jpeg", "");
+    web_server.sendContent((const char*)fb->buf, fb->len);
+    // web_server.send_P(200, "image/jpeg", (const char *)fb->buf, fb->len);
     esp_camera_fb_return(fb);
 }
 

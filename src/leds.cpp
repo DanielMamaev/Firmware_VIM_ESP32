@@ -30,7 +30,7 @@ void leds_init(void)
     FastLED.setMaxPowerInVoltsAndMilliamps(5, CURRENT_LIMIT);
   FastLED.setBrightness(brightness);
   FastLED.clear();
-  show_color(hue, saturation);
+  show_color(220, saturation);
   FastLED.show();
 
   pinMode(BUT_LED_PIN, OUTPUT);
