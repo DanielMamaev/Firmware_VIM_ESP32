@@ -10,8 +10,12 @@ byte brightness = 100;
 bool flag_blink = false;
 unsigned long blink_timer;
 
-int btn_led_brightness = 0;           // Текущая яркость (от 0 до 255)
-int step_brightness = 4;           // Шаг изменения яркости
+byte flag_on_off_led = 1;
+
+byte flag_delay_leds = 0;
+byte flag_switch_flash_dark = 1;
+int flash_delay, dark_delay;
+unsigned long flash_delay_timer, dark_delay_timer;
 
 void show_color(byte h, byte s)
 {
@@ -48,26 +52,44 @@ void blink_but_led_delay(int d, byte count)
   }
 }
 
-void blink_but_led_async(int time){
-  if (millis() - blink_timer > time){
-     flag_blink = !flag_blink;
-     digitalWrite(BUT_LED_PIN, flag_blink);
-     blink_timer = millis();
+void blink_but_led_async(int time)
+{
+  if (millis() - blink_timer > time)
+  {
+    flag_blink = !flag_blink;
+    digitalWrite(BUT_LED_PIN, flag_blink);
+    blink_timer = millis();
   }
-
-  // if (millis() - blink_timer >= 30) {
-  //   blink_timer = millis();
-
-  //   btn_led_brightness += step_brightness;
-
-  //   if (btn_led_brightness <= 0 || btn_led_brightness >= 230) {
-  //     step_brightness = -step_brightness;
-  //   }
-  //   digitalWrite(BUT_LED_PIN, btn_led_brightness);
-  // }
 }
 
 void but_led_control(byte mode)
 {
   digitalWrite(BUT_LED_PIN, mode);
+}
+
+void delay_leds_timer(void)
+{
+  if (flag_delay_leds == 1)
+  {
+    if ((millis() - flash_delay_timer > flash_delay * 1000) && flag_switch_flash_dark)
+    {
+      setBrightness(0);
+      flag_switch_flash_dark = !flag_switch_flash_dark;
+      dark_delay_timer = millis();
+    }
+
+    if ((millis() - dark_delay_timer > dark_delay * 1000) && !flag_switch_flash_dark)
+    {
+      setBrightness(brightness);
+      flag_switch_flash_dark = !flag_switch_flash_dark;
+      flash_delay_timer = millis();
+    }
+  }
+}
+
+void setBrightness(byte val)
+{
+  FastLED.setBrightness(val);
+  FastLED.show();
+  flag_on_off_led = val==0 ? 0 : 1;
 }

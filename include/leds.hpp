@@ -13,5 +13,7 @@ void leds_init(void);
 void blink_but_led_delay(int delay, byte count);
 void blink_but_led_async(int time);
 void but_led_control(byte mode);
+void delay_leds_timer(void);
+void setBrightness(byte val);
 
 #endif //LEDS_HPP

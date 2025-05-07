@@ -69,8 +69,7 @@ void serial_cmd(void)
     {
       data.replace("b", "");
       brightness = data.toInt();
-      FastLED.setBrightness(brightness);
-      FastLED.show();
+      setBrightness(brightness);
     }
     else if (data.startsWith("h"))
     {
@@ -90,7 +89,7 @@ void serial_cmd(void)
       Serial.println("Invalid command");
     }
 
-    save_settings_eeprom();
+    save_leds_params_eeprom();
   }
 }
 

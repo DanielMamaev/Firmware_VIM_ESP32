@@ -10,71 +10,113 @@
 <body>
     <div class="container">
         <h2>Set name of device</h2>
-        <div class="input-group">
+        <div class="input-group block">
             <label for="name">Name (max 10 characters):</label>
             <input type="text" id="name" name="name" maxlength="10">
-            <button onclick="setName()">Set Name</button>
-            <button onclick="getName()">Get Name</button>
+            <div>
+                <button onclick="setName()">Set name</button>
+                <button onclick="getName()">Get name</button>
+            </div>
             <div id="nameResult" class="result"></div>
 
         </div>
 
         <hr>
 
-        <h2>Set LED</h2>
-        <div class="input-group">
-            <label for="hue">Enter Hue (0-255):</label>
-            <input type="number" id="hue" name="hue" min="0" max="255">
+        <h2>LEDs</h2>
+        <div class="block">
+            <div class="input-group">
+                <label for="hue">Enter hue (0-255):</label>
+                <input type="number" id="hue" name="hue" min="0" max="255" value="0">
+            </div>
+            <div class="input-group">
+                <label for="saturation">Enter saturation (0-255):</label>
+                <input type="number" id="saturation" name="saturation" min="0" max="255" value="0">
+            </div>
+            <div class="input-group">
+                <label for="brightness">Enter brightness (0-255):</label>
+                <input type="number" id="brightness" name="brightness" min="0" max="255" value="0">
+                <div>
+                    <button onclick="setLEDParams()">Set LEDs params</button>
+                    <button onclick="getLEDParams()">Get LEDs params</button>
+                </div>
+                <div id="ledParams" class="result"></div>
+            </div>
         </div>
-        <div class="input-group">
-            <label for="saturation">Enter Saturation (0-255):</label>
-            <input type="number" id="saturation" name="saturation" min="0" max="255">
+        <br>
+        <div class="block">
+            <label for="">Turn On/Off LEDs</label>
+            <button onclick="setTurnLeds(1)">On</button>
+            <button onclick="setTurnLeds(0)">Off</button>
+            <button onclick="getStateLeds()">Get state LEDs</button>
+            <div id="state_leds" class="result"></div>
         </div>
-        <div class="input-group">
-            <label for="brightness">Enter Brightness (0-255):</label>
-            <input type="number" id="brightness" name="brightness" min="0" max="255">
-            <button onclick="setLEDParams()">Set LED Params</button>
-            <button onclick="getLEDParams()">Get LED Params</button>
-            <div id="ledParams" class="result"></div>
+        <br>
+        
+        <div class="block">
+            <label for="">Turn On/Off LEDs with delay</label>
+
+            <div class="input-group">
+                <label for="on_delay">Flash delay (s)</label>
+                <input type="number" id="flash_delay" name="on_delay" min="0" max="1000" value="0">
+            </div>
+            <div class="input-group">
+                <label for="off_delay">Dark delay (s)</label>
+                <input type="number" id="dark_delay" name="off_delay" min="0" max="1000" value="0">
+            </div>
+            
+            <button onclick="setDelayLedParams()">Set delay LEDs params</button>
+            <button onclick="getDelayLedParams()">Get delay LEDs params</button>
+            <br>
+            <button onclick="setTurnDelayLed(1)">On</button>
+            <button onclick="setTurnDelayLed(0)">Off</button>
+            
+            
+            <div id="delay_led_params" class="result"></div>
+            
         </div>
         <hr>
-        <h2>Other functions</h2>
-        <div class="input-group">
-            <div>
-                <label for="resolution">Выберите разрешение:</label>
-                <select id="resolution" name="resolution">
-                    <option value="0">96x96</option>
-                    <option value="1">160x120</option>
-                    <option value="2">176x144</option>
-                    <option value="3">240x176</option>
-                    <option value="4">240x240</option>
-                    <option value="5">320x240</option>
-                    <option value="6">400x296</option>
-                    <option value="7">480x320</option>
-                    <option value="8">640x480</option>
-                    <option value="9">800x600</option>
-                    <option value="10">1024x768</option>
-                    <option value="11">1280x720</option>
-                    <option value="12">1280x1024</option>
-                    <option value="13">1600x1200</option>
-                </select>
-                <button onclick="setResolution()">Установить</button>
-            </div>
-
-
-            <button onclick="getImage()">Get Image</button>
-            <img id="capturedImage" src="">
-
-            <button onclick="getTemperature()">Get Temperature</button>
-            <div id="temperature" class="result"></div>
-
-
-
-            <button onclick="resetWiFi()">Reset WiFi</button>
-
-            <button onclick="updateFirmware()">Update firmware</button>
+        <h2>Camera</h2>
+        <div class="block">
+            <label for="resolution">Выберите разрешение:</label>
+            <select id="resolution" name="resolution">
+                <option value="0">96x96</option>
+                <option value="1">160x120</option>
+                <option value="2">176x144</option>
+                <option value="3">240x176</option>
+                <option value="4">240x240</option>
+                <option value="5">320x240</option>
+                <option value="6">400x296</option>
+                <option value="7">480x320</option>
+                <option value="8">640x480</option>
+                <option value="9">800x600</option>
+                <option value="10">1024x768</option>
+                <option value="11">1280x720</option>
+                <option value="12">1280x1024</option>
+                <option value="13" selected>1600x1200</option>
+            </select>
+            <button onclick="setResolution()">Установить</button>
         </div>
 
+        <hr>
+        <h2>Test</h2>
+        <div class="input-group">
+            <button onclick="getImage()">Get Image</button>
+            <img id="capturedImage" src="">
+        </div>
+
+        <div class="input-group">
+            <button onclick="getTemperature()">Get Temperature</button>
+            <div id="temperature" class="result"></div>
+        </div>
+
+        <hr>
+        <h2>Device</h2>
+        <div class="input-group">
+            <button onclick="RestartDevice()">Restart Device</button>
+            <button onclick="resetWiFi()">Reset WiFi</button>
+            <button onclick="updateFirmware()">Update firmware</button>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>

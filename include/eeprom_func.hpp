@@ -6,8 +6,11 @@
 
 #define EEPROM_SIZE 64
 
-void read_settings_eeprom(void);
-void save_settings_eeprom(void);
+void read_leds_params_eeprom(void);
+void save_leds_params_eeprom(void);
+
+void save_delay_leds_params(void);
+void read_delay_leds_params(void);
 
 String readDeviceNameFromEEPROM(void);
 void saveDeviceNameToEEPROM(String);

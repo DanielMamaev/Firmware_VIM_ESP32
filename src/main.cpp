@@ -33,7 +33,8 @@ void setup()
   Serial.println("HELLO!");
 
   eeprom_init();
-  read_settings_eeprom();
+  read_leds_params_eeprom();
+  read_delay_leds_params();
   deviceName = readDeviceNameFromEEPROM();
 
   leds_init();
@@ -73,4 +74,5 @@ void loop()
   web_server_loop();
   serial_cmd();
   buttton();
+  delay_leds_timer();
 }
