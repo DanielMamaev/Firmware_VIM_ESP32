@@ -43,11 +43,18 @@ void setup()
   sensors_init();
 
   String name_ssid = "VIM_" + String(chipid);
+  
   wm.setConfigPortalTimeout(120);
   wm.setConnectTimeout(20);
+  wm.setConnectRetries(3);
+  wm.setCleanConnect(true);
   wm.setHostname(name_ssid);
-  while (!wm.autoConnect(name_ssid.c_str(), "password"))
+  if (!wm.autoConnect(name_ssid.c_str(), "password"))
   {
+    Serial.println("WiFi connection failed. Restarting...");
+    Serial.flush();
+    delay(500);
+    ESP.restart();
   }
   
   web_server_init();

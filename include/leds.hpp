@@ -6,7 +6,7 @@
 #define LED_PIN 14
 #define BUT_LED_PIN 12
 #define CURRENT_LIMIT 500
-#define NUM_LEDS 16
+#define NUM_LEDS 30
 
 void show_color(byte h, byte s);
 void leds_init(void);
